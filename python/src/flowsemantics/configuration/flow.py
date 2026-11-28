@@ -918,7 +918,7 @@ class FlowContract:
                         unconditional = True
             # O(n) overlap detection: group by (kind, canonical condition)
             # then compare only within each group (SPEC 12.8).
-            groups: dict[tuple[str, str], list] = {}
+            groups: dict[tuple[str, str], list[PortableRule]] = {}
             for pr in prs:
                 key = (
                     pr.kind,
