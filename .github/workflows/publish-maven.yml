@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write # OIDC token for Maven Central Portal (no stored credentials)
 
 jobs:
   publish:
@@ -34,7 +33,7 @@ jobs:
           git_user_signingkey: false
           git_commit_gpgsign: false
 
-      - name: Write Maven settings (central server id for OIDC publishing)
+      - name: Write Maven settings (Central Portal user token)
         run: |
           mkdir -p ~/.m2
           cat > ~/.m2/settings.xml <<'EOF'
@@ -42,10 +41,15 @@ jobs:
             <servers>
               <server>
                 <id>central</id>
+                <username>${env.CENTRAL_USERNAME}</username>
+                <password>${env.CENTRAL_PASSWORD}</password>
               </server>
             </servers>
           </settings>
           EOF
 
-      - name: Build, sign checksums, deploy to Central Portal via OIDC
+      - name: Build, sign checksums, deploy to Central Portal
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
         run: mvn -B deploy
