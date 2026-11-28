@@ -34,5 +34,18 @@ jobs:
           git_user_signingkey: false
           git_commit_gpgsign: false
 
+      - name: Write Maven settings (central server id for OIDC publishing)
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'EOF'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+            <servers>
+              <server>
+                <id>central</id>
+              </server>
+            </servers>
+          </settings>
+          EOF
+
       - name: Build, sign checksums, deploy to Central Portal via OIDC
         run: mvn -B deploy
