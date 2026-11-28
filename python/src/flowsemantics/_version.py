@@ -78,4 +78,3 @@ def _resolve_version() -> str:
 
 
 __version__: str = _resolve_version()
-

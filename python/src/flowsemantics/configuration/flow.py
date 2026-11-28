@@ -928,7 +928,7 @@ class FlowContract:
                 )
                 groups.setdefault(key, []).append(pr)
             for members in groups.values():
-                for i, a in enumerate(members):
+                for i, _a in enumerate(members):
                     for b in members[i + 1 :]:
                         issues.append(
                             ValidationIssue(
@@ -1911,7 +1911,7 @@ def _epoch_ms(dt: datetime.datetime | None) -> int | None:
     if dt is None:
         return None
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=datetime.timezone.utc)
+        dt = dt.replace(tzinfo=datetime.UTC)
     return int(dt.timestamp() * 1000)
 
 
@@ -1949,23 +1949,13 @@ def _compute_contract_version(
             "effective_until": _epoch_ms(r.effective_until),
             "native": pr is None,
             "condition": (
-                expr_to_dict(pr.condition)
-                if pr is not None and pr.condition is not None
-                else None
+                expr_to_dict(pr.condition) if pr is not None and pr.condition is not None else None
             ),
-            "guard": (
-                expr_to_dict(pr.guard)
-                if pr is not None and pr.guard is not None
-                else None
-            ),
+            "guard": (expr_to_dict(pr.guard) if pr is not None and pr.guard is not None else None),
             "transform": (
-                expr_to_dict(pr.transform)
-                if pr is not None and pr.transform is not None
-                else None
+                expr_to_dict(pr.transform) if pr is not None and pr.transform is not None else None
             ),
-            "effects": [
-                {"name": e.name, "payload": e.payload} for e in r.effects
-            ],
+            "effects": [{"name": e.name, "payload": e.payload} for e in r.effects],
         }
         rule_entries.append(entry)
     payload = {
@@ -1979,9 +1969,7 @@ def _compute_contract_version(
         "finally_timeout_ms": finally_timeout_ms,
         "trace_enabled": trace_enabled,
     }
-    canonical = json.dumps(
-        payload, sort_keys=True, separators=(",", ":"), default=str
-    )
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:32]
 
 

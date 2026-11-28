@@ -317,7 +317,8 @@ class PortableFlow:
         sv = data.get("spec_version")
         if sv is not None and sv != SPEC_VERSION:
             raise StructureError(
-                f"portable IR spec_version {sv!r} does not match current {SPEC_VERSION!r} (SPEC 9.5)"
+                f"portable IR spec_version {sv!r} does not match "
+                f"current {SPEC_VERSION!r} (SPEC 9.5)"
             )
         port = data.get("portability")
         if port is not None and port != "PORTABLE":
